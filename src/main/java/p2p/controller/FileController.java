@@ -1,21 +1,26 @@
 package p2p.controller;
 
-import p2p.service.FileSharer;
-
-import java.io.*;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import org.apache.commons.io.IOUtils;
 
 import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
 
-import java.net.InetSocketAddress;
-import java.net.Socket;
-
-import org.apache.commons.io.IOUtils;
+import p2p.service.FileSharer;
 
 public class FileController {
     private final FileSharer fileSharer;
@@ -241,6 +246,10 @@ public class FileController {
             }
         }
     }
+
+
+
+    
     
     private class DownloadHandler implements HttpHandler {
         @Override
